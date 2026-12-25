@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffdfa">
+<meta name="description" content="Новогодняя афиша Москвы на декабрь 2026 и январь 2027. Выберите день и найдите праздничные экскурсии, спектакли, концерты и детские шоу на Горбилете.">
+<title>Новогодний календарь впечатлений в Москве — Горбилет</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="campaign.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.85a5.4 5.4 0 0 0-7.64 0L12 6.7l-.86-.85a5.4 5.4 0 1 0-7.64 7.64L12 21.3l8.5-7.82a5.4 5.4 0 0 0 0-7.63Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.85"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18"/><path d="M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.5h.1m3.9 0h.1" stroke-width="2.3"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="m16 0 1.8 11.6 8.3-7.3-5.8 9.5L32 16l-11.7 2.2 5.8 9.5-8.3-7.3L16 32l-1.8-11.6-8.3 7.3 5.8-9.5L0 16l11.7-2.2-5.8-9.5 8.3 7.3Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#events">К событиям</a>
+<header id="top" class="shell mast">
+  <a class="brand" href="#top" aria-label="Горбилет — в начало"><img src="assets/logo-red.png" alt="Горбилет" width="164" height="28"></a>
+  <span class="city"><svg><use href="#pin"/></svg>Москва</span>
+  <button class="saved pill" type="button" aria-pressed="false" aria-controls="list"><svg><use href="#heart"/></svg><span>Избранное</span><b hidden>0</b></button>
+</header>
+<main class="shell">
+  <section class="cover" aria-labelledby="heading">
+    <img class="postcard" src="assets/winter/moscow.webp" width="2172" height="724" alt="" fetchpriority="high">
+    <div class="lettering">
+      <h1 id="heading"><span class="script">Новогодний</span> <span>календарь</span> <span>впечатлений</span></h1>
+      <p class="season">Декабрь 2026 <span>—</span> январь 2027</p>
+    </div>
+    <svg class="spark s1"><use href="#star"/></svg><svg class="spark s2"><use href="#star"/></svg><svg class="spark s3"><use href="#star"/></svg>
+  </section>
+  <section id="events" aria-label="Афиша Москвы">
+    <div class="filters">
+      <div class="choose">
+        <button id="date-button" class="pill date-control" type="button" aria-haspopup="dialog" aria-controls="calendar"><svg><use href="#cal"/></svg><span>Все даты</span><svg class="drop"><use href="#down"/></svg></button>
+        <span class="total" aria-live="polite">29 событий</span>
+      </div>
+      <div class="topics" role="group" aria-label="Темы событий">{{topics}}</div>
+    </div>
+    <div class="notice" hidden><span></span><button class="reset" type="button">Сбросить фильтры</button></div>
+    <div class="cards" id="list">{{cards}}</div>
+    <div class="empty" hidden><svg><use href="#heart"/></svg><h2></h2><p></p><button class="reset primary" type="button">Все события</button></div>
+    <p class="info">Расписание и цены проверены 25 декабря 2026 года. Время московское. Минимальная цена может относиться к льготному билету. Наличие мест и условия скидки уточняйте на Горбилете.</p>
+  </section>
+</main>
+<footer class="shell tail">
+  <img src="assets/logo-red.png" alt="Горбилет" width="135" height="23" loading="lazy">
+  <span>© 2026 Горбилет. Фото предоставлены организаторами.</span>
+  <a href="#top">Наверх <svg><use href="#next"/></svg></a>
+</footer>
+<dialog id="calendar" aria-labelledby="date-title">
+  <div class="dlg-head"><h2 id="date-title">Выберите дату</h2><button class="cross" type="button" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+  <div class="months"></div><button class="all-days" type="button">Все даты</button>
+</dialog>
+<dialog id="details" aria-labelledby="event-title">
+  <div class="det-pic"><img alt=""><button class="cross" type="button" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+  <div class="det-body"><p class="kicker"></p><h2 id="event-title"></h2><p class="description"></p><div class="sessions"></div></div>
+  <div class="det-bottom"><a class="primary" target="_blank" rel="noopener noreferrer">Выбрать билеты <svg><use href="#arrow"/></svg></a></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script id="event-data" type="application/json">{{data}}</script>
+</body></html>
